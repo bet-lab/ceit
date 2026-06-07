@@ -1,0 +1,12 @@
+# Evaluation config for Full CEiT (variant a)
+eval:
+  checkpoint: outputs/checkpoints/full_ceit/best_swa_model.pth
+  start_date: "2023-04-21"  # inclusive lower bound (parsed as 00:00:00)
+  end_date: "2023-05-14"  # exclusive upper bound (parsed as 00:00:00); evaluation covers data through 2023-05-13
+  grid_n: 15
+  k_remove: 3
+  output_dir: outputs/eval/full_ceit
+
+data:
+  path: dataset/SmartFarmData
+  window: 48

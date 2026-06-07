@@ -1,0 +1,10 @@
+# Evaluation config for ablation (b) w/o Type Embedding
+eval:
+  checkpoint: outputs/checkpoints/no_type/best_swa_model.pth
+  start_date: "2023-04-21"  # inclusive lower bound (parsed as 00:00:00)
+  end_date: "2023-05-14"  # exclusive upper bound (parsed as 00:00:00); evaluation covers data through 2023-05-13
+  output_dir: outputs/eval/no_type
+
+data:
+  path: dataset/SmartFarmData
+  window: 48
