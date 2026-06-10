@@ -1,0 +1,70 @@
+[project]
+name = "ceit"
+version = "0.1.0"
+description = "CEiT: Contextually Extended iTransformer for virtual sensing in heterogeneous spatial sensor networks"
+readme = "README.md"
+authors = [
+    { name = "Sangwon Lee", email = "lsw91.main@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26.4",
+    "optuna>=4.4.0",
+    "pandas>=2.2.3",
+    "perceiver-pytorch>=0.8.8",
+    "pyyaml>=6.0",
+    "rich>=14.0.0",
+    "scipy>=1.11",
+    "tensorboard>=2.19.0",
+    "torch>=2.6.0",
+    "tqdm>=4.67.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+index-strategy = "unsafe-best-match"
+link-mode = "symlink"
+native-tls = true
+python-preference = "only-managed"
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu118"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch" }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "ruff>=0.7.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".venv", "outputs", "results", "dataset"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "C4", "UP", "N", "D", "SIM", "RUF"]
+ignore = ["E501", "D100", "D104", "D203", "D213", "N806", "N803", "B008", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+# Research tests/scripts: full docstring coverage (D103) is not required, in the
+# same spirit as the already-ignored D100/D104. Two cosmetic modernization rules
+# (UP017, SIM108) are relaxed for author scripts to keep `ruff check .` clean.
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["D100", "D103", "D104"]
+"scripts/**/*.py" = ["D100", "D103", "D104", "UP017", "SIM108"]
+"src/ceit/__init__.py" = ["F401", "D104"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true

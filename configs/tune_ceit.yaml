@@ -1,0 +1,30 @@
+# Optuna hyperparameter tuning — CEiT
+# Run two workers in parallel against the shared SQLite study
+# (`make tune-ceit` from two terminals) for ~200 total trials.
+model:
+  use_gff: false  # Learnable linear position encoder (paper Eq. 3); disables `sigma` axis.
+  use_type_embed: true
+
+data:
+  path: dataset/SmartFarmData
+  window: 48
+  # batch_size is sampled by TPE from {16, 32, 64, 128}; leaving it out
+  # keeps the tune yaml symmetric with the other HPO axes (lr, dropout, …)
+  # which are also TPE-controlled.
+  train_start: "2023-01-01"
+  train_end: "2023-04-09"
+  val_start: "2023-04-14"
+  val_end: "2023-04-20"
+
+training:
+  epochs: 10000
+  patience: 10
+  min_delta: 0.0
+  val_interval: 100
+  device: cuda
+
+tune:
+  n_trials: 100
+  max_steps: 100000
+  output_dir: outputs/hyperparameter_tuning
+  study_name: ceit_tune

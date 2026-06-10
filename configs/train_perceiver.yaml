@@ -1,0 +1,36 @@
+# Perceiver IO baseline
+# Hyperparameters from fairness-corrected HPO (study `perceiver_tune`,
+# 200 trials TPE+MedianPruner, best trial #129, val MSE 0.004104).
+model:
+  d_model: 1024
+  num_layers: 3
+  num_heads: 16
+  dropout: 0.1668557415928802
+  value_mlp_layers: 1
+  output_mlp_layers: 1
+  # sigma omitted: use_gff=false leaves it as a dead axis; HPO hardcoded sigma=1.0.
+  use_gff: false
+  use_type_embed: true
+  num_latents: 32
+  latent_dim: 384
+  cross_heads: 8
+  decoder_ff: false
+
+data:
+  path: dataset/SmartFarmData
+  window: 48
+  batch_size: 32
+
+training:
+  learning_rate: 0.0004447346681124755
+  epochs: 10000
+  srt_prob: 0.4444081438087956
+  seed: 2024
+  deterministic: true
+  device: cuda
+  patience: 10
+  val_interval: 100
+  swa_patience: 5
+  swa_lr: 0.00005
+  save_dir: outputs/checkpoints
+  run_name: perceiver

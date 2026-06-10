@@ -1,0 +1,30 @@
+# Ablation (c): w/o Self-Reference Training
+model:
+  d_model: 768
+  num_layers: 3
+  num_heads: 8
+  dropout: 0.26964777865500594
+  value_mlp_layers: 3
+  output_mlp_layers: 2
+  sigma: 1.3693276705922954
+  use_gff: false
+  use_type_embed: true
+
+data:
+  path: dataset/SmartFarmData
+  window: 48
+  batch_size: 128
+
+training:
+  learning_rate: 0.0001306269317474796
+  epochs: 10000
+  srt_prob: 0.0
+  seed: 2024
+  deterministic: true
+  device: cuda
+  patience: 10
+  val_interval: 100
+  swa_patience: 5
+  swa_lr: 0.00005
+  save_dir: outputs/checkpoints
+  run_name: no_srt

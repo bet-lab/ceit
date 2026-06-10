@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+
+# Experiment outputs (large, regenerable; checkpoints are published as Release assets)
+outputs/
+
+# Build / export staging
+build/
