@@ -20,6 +20,7 @@ from ceit.config import Config
 from ceit.data import DataFeeder, SensorType, col_to_type
 from ceit.interpolation import create_prediction_grid
 from ceit.optimization import (
+    denorm_position,
     get_sensors_by_type,
     run_sensor_type_experiments,
     setup_predictors,
@@ -417,9 +418,10 @@ def eval_field(cfg: Config) -> None:
     """Task 5: Spatial field reconstruction (dense grid query)."""
     predictor, _, data_feeder = _init_predictors(cfg)
 
-    # Build 3x3 grid from CO2 sensor positions (9 sensors in 3x3 grid, no faults)
+    # Build 3x3 grid from CO2 sensor positions (9 sensors in 3x3 grid, no faults).
+    # position_dict holds normalized coordinates; predict() takes millimetres.
     co2_sensors = get_sensors_by_type(SensorType.INT_CO2)
-    grid_3x3 = np.array([data_feeder.position_dict[s] for s in co2_sensors[:9]])
+    grid_3x3 = np.array([denorm_position(data_feeder.position_dict[s]) for s in co2_sensors[:9]])
     interp_grid = create_prediction_grid(grid_3x3, n=cfg.eval.grid_n)
     log.info("Interpolation grid: %d points (from %d original)", len(interp_grid), len(grid_3x3))
 

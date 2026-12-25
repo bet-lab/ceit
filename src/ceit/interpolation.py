@@ -9,7 +9,8 @@ def generate_interpolation_grid(grid_points: np.ndarray, n: int = 2) -> np.ndarr
     Parameters
     ----------
     grid_points : ndarray, shape ``(9, 3)``
-        Nine 3D sensor positions in row-major 3x3 order.
+        Nine 3D positions that form a rectangular 3x3 layout in x and y, in any
+        order. The unit of the output is the unit of the input.
     n : int
         Subdivision factor. ``n=2`` yields 5x5, ``n=15`` yields 31x31.
 
@@ -22,9 +23,17 @@ def generate_interpolation_grid(grid_points: np.ndarray, n: int = 2) -> np.ndarr
     if n < 1:
         raise ValueError(f"n must be >= 1, got {n}")
 
+    grid_points = grid_points[np.lexsort((grid_points[:, 1], grid_points[:, 0]))]
     grid_3d = grid_points.reshape(3, 3, 3)
     x_unique = grid_3d[:, 0, 0]
     y_unique = grid_3d[0, :, 1]
+    if (
+        (np.diff(x_unique) <= 0).any()
+        or (np.diff(y_unique) <= 0).any()
+        or not np.allclose(grid_3d[:, :, 0], x_unique[:, None])
+        or not np.allclose(grid_3d[:, :, 1], y_unique[None, :])
+    ):
+        raise ValueError("Expected nine points on a rectangular 3x3 layout in x and y")
 
     new_size = 2 * n + 1
     x_new = np.linspace(x_unique[0], x_unique[-1], new_size)

@@ -315,7 +315,6 @@ The released weights were trained in one room, and this repository does not test
 
 ## Known limitations
 
-- `make eval-field` does not produce a usable field at present. It passes normalized coordinates to a function that expects millimetres, and its grid helper assumes a different sensor order, so all 961 points receive nearly the same value. [Query a grid](#query-a-grid) shows a way that works.
 - The results come from one room and one test period in spring.
 - `mark_fault_as_nan` and the room size are fixed in code, not in the config.
 
